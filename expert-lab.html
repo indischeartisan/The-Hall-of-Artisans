@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expert Lab | The Hall of Artisans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="expert-lab.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/images/hall-artisans-logo-gold.png" alt="" />
+      </span>
+      <span class="brand-copy">
+        <span class="brand-text">The Hall of Artisans</span>
+        <span class="brand-world">Indische World</span>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#academy">The Academy</a>
+      <a href="#library">The Library</a>
+      <a href="#bespoke-atelier">Bespoke Atelier</a>
+      <a href="#hall-archive">Hall Archive</a>
+      <a href="#artisan-register">Artisan Register</a>
+    </nav>
+    <a class="ghost" href="lobby.html">Back to Lobby</a>
+    <a class="signin-link" href="#signin" aria-label="Sign in">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"></path>
+        <path d="M4.8 20.2c.9-3.6 3.4-5.4 7.2-5.4s6.3 1.8 7.2 5.4"></path>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero-lab" id="top">
+      <img class="hero-image" src="assets/images/expert-lab-background.jpg?v=1" alt="" />
+      <div class="hero-veil"></div>
+      <div class="hero-copy">
+        <p class="kicker">Perfumer's Bench</p>
+        <h1>Expert Lab</h1>
+        <p>Compose a bespoke fragrance brief from concentration, olfactive family, materials, note layers, balance, and drydown.</p>
+      </div>
+    </section>
+
+    <section class="setup-grid panel ornate-panel" aria-label="Formula setup">
+      <div class="setup-block ornate-panel">
+        <p class="step">01 Concentration</p>
+        <div id="concentrationButtons" class="pill-row"></div>
+      </div>
+      <div class="setup-block ornate-panel">
+        <p class="step">02 Fragrance Family</p>
+        <div id="familyButtons" class="pill-row wrap"></div>
+      </div>
+      <aside class="note-box ornate-panel">
+        <p class="step">Selected Guidance</p>
+        <p id="concentrationDescription"></p>
+      </aside>
+    </section>
+
+    <section class="workspace" aria-label="Expert formula workspace">
+      <aside class="material-library panel ornate-panel">
+        <div class="panel-title">
+          <p class="step">03 Library</p>
+          <h2>Basic Materials</h2>
+        </div>
+        <label class="search-label" for="materialSearch">Search materials</label>
+        <input id="materialSearch" class="ornate-panel" placeholder="Rose, tea, cedarwood..." />
+        <div id="categoryList" class="category-list"></div>
+        <div class="coming-soon ornate-panel">
+          <p class="step">Indische Materials</p>
+          <h3>Coming Soon</h3>
+          <small>Rare Indische accords are being catalogued by the artisans.</small>
+        </div>
+      </aside>
+
+      <section class="formula-builder panel ornate-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step">04 Formula</p>
+            <h2>Build Your Structure</h2>
+          </div>
+          <span class="total-badge">Total <strong id="totalPercent">0%</strong></span>
+        </div>
+        <div class="layer-grid">
+          <div class="layer-card ornate-panel" data-layer="top">
+            <h3>Top</h3>
+            <small>Opening | <span data-range="top">10-25%</span></small>
+            <div class="selected-list" id="topList"></div>
+            <button data-add="top" class="add-btn panel-button">Add Top Material</button>
+            <strong id="topTotal">0%</strong>
+          </div>
+          <div class="layer-card ornate-panel" data-layer="heart">
+            <h3>Heart</h3>
+            <small>Body | <span data-range="heart">30-50%</span></small>
+            <div class="selected-list" id="heartList"></div>
+            <button data-add="heart" class="add-btn panel-button">Add Heart Material</button>
+            <strong id="heartTotal">0%</strong>
+          </div>
+          <div class="layer-card ornate-panel" data-layer="base">
+            <h3>Base</h3>
+            <small>Drydown | <span data-range="base">30-50%</span></small>
+            <div class="selected-list" id="baseList"></div>
+            <button data-add="base" class="add-btn panel-button">Add Base Material</button>
+            <strong id="baseTotal">0%</strong>
+          </div>
+        </div>
+        <div class="actions ornate-panel">
+          <button id="autoBalance" class="panel-button">Auto Balance to 100%</button>
+          <button id="clearFormula" class="quiet panel-button">Clear All</button>
+          <button id="generateBrief" class="gold gold-button">Generate Fragrance Brief</button>
+        </div>
+      </section>
+
+      <aside class="analysis panel ornate-panel">
+        <div class="panel-title">
+          <p class="step">05 Analysis</p>
+          <h2>Formula Balance</h2>
+        </div>
+        <div id="profileBars"></div>
+        <button id="checkFormula" class="wide panel-button">Check Formula</button>
+        <div id="formulaMessages" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <section class="drydown panel ornate-panel">
+        <div class="panel-title">
+          <p class="step">06 Drydown</p>
+          <h2>Time Simulation</h2>
+        </div>
+        <div id="drydownTimeline" class="timeline"></div>
+      </section>
+      <section class="brief panel ornate-panel">
+        <div class="panel-title">
+          <p class="step">07 Output</p>
+          <h2>Fragrance Brief</h2>
+        </div>
+        <div id="briefOutput" class="brief-paper ornate-panel">Generate a brief to see the result.</div>
+      </section>
+      <section class="next panel ornate-panel">
+        <div class="panel-title">
+          <p class="step">08 Next</p>
+          <h2>Save & Continue</h2>
+        </div>
+        <button id="saveDraft" class="panel-button">Save Draft</button>
+        <button id="refineFormula" class="panel-button">Refine Formula</button>
+        <button class="locked panel-button">Share Story Card <span>Perfumer ID Required</span></button>
+        <button class="gold locked gold-button">Make It Real <span>Perfumer ID Required</span></button>
+      </section>
+    </section>
+
+    <section class="disclaimer panel ornate-panel">
+      Expert Lab creates a bespoke creative brief, not a final production formula. Final development must be refined, tested, and approved by Indische World artisans and perfumers.
+    </section>
+  </main>
+
+  <dialog id="materialDialog">
+    <form method="dialog">
+      <div class="dialog-heading">
+        <p class="step">Select Material</p>
+        <button class="dialog-close panel-button" aria-label="Close">Close</button>
+      </div>
+      <div id="dialogMaterials"></div>
+    </form>
+  </dialog>
+
+  <script src="fragrance-data.js?v=3"></script>
+  <script src="formula-engine.js?v=3"></script>
+  <script src="expert-lab-app.js?v=1"></script>
+</body>
+</html>

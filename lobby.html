@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artisan Hall Lobby | The Hall of Artisans</title>
+  <meta name="description" content="Choose your path inside The Hall of Artisans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body class="lobby-body">
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="Back to The Hall of Artisans entrance">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/images/hall-artisans-logo-gold.png" alt="" />
+      </span>
+      <span class="brand-copy">
+        <span class="brand-text">The Hall of Artisans</span>
+        <span class="brand-world">Indische World</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a class="mobile-account signin-link" href="#signin" aria-label="Sign in">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"></path>
+        <path d="M4.8 20.2c.9-3.6 3.4-5.4 7.2-5.4s6.3 1.8 7.2 5.4"></path>
+      </svg>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Lobby navigation">
+      <a href="#academy">The Academy</a>
+      <a href="#library">The Library</a>
+      <a href="make-your-perfume.html">Make Your Perfume</a>
+      <a href="#bespoke-atelier">Bespoke Atelier</a>
+      <a href="#hall-archive">Hall Archive</a>
+      <a href="#artisan-register">Artisan Register</a>
+      <a class="nav-cta" href="index.html">Back to Entrance</a>
+      <a class="signin-link" href="#signin" aria-label="Sign in">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"></path>
+          <path d="M4.8 20.2c.9-3.6 3.4-5.4 7.2-5.4s6.3 1.8 7.2 5.4"></path>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lobby-section lobby-page" id="lobby" aria-labelledby="lobbyTitle">
+      <div class="lobby-desktop" aria-hidden="false">
+        <div class="lobby-shade" aria-hidden="true"></div>
+        <div class="lobby-header">
+          <h1 id="lobbyTitle">The Hall of Artisans</h1>
+        </div>
+
+        <nav class="lobby-map" aria-label="Artisan Hall Lobby paths">
+          <a class="lobby-marker marker-archive" id="hall-archive" href="#hall-archive" aria-label="Hall Archive">
+            <img src="assets/icons-png/hall-archive.png" alt="" />
+          </a>
+          <a class="lobby-marker marker-academy" id="academy" href="#academy" aria-label="The Academy">
+            <img src="assets/icons-png/academy.png" alt="" />
+          </a>
+          <a class="lobby-marker marker-library" id="library" href="#library" aria-label="The Library">
+            <img src="assets/icons-png/library.png" alt="" />
+          </a>
+          <a class="lobby-marker marker-make marker-primary" id="make-your-perfume" href="make-your-perfume.html" aria-label="Make Your Perfume">
+            <img src="assets/icons-png/make-your-perfume.png" alt="" />
+          </a>
+          <a class="lobby-marker marker-bespoke" id="bespoke-atelier" href="#bespoke-atelier" aria-label="Bespoke Atelier">
+            <img src="assets/icons-png/bespoke-atelier.png" alt="" />
+          </a>
+          <a class="lobby-marker marker-register" id="artisan-register" href="#artisan-register" aria-label="Artisan Register">
+            <img src="assets/icons-png/artisan-register.png" alt="" />
+          </a>
+        </nav>
+        <p class="lobby-desktop-line">Every creation has a story. Every story deserves a place in The Hall Archive.</p>
+      </div>
+
+      <div class="lobby-mobile" aria-labelledby="mobileLobbyTitle">
+        <div class="lobby-mobile-shade" aria-hidden="true"></div>
+        <div class="mobile-lobby-title">
+          <img src="assets/images/hall-artisans-logo-gold.png" alt="" />
+          <h1 id="mobileLobbyTitle">The Hall of Artisans</h1>
+          <p>Choose your path inside The Hall</p>
+          <img class="mobile-ornament" src="assets/icons-png/ornament-line.png" alt="" aria-hidden="true" />
+        </div>
+
+        <nav class="mobile-lobby-actions" aria-label="Artisan Hall Lobby mobile paths">
+          <a class="mobile-marker mobile-main-cta mobile-marker-make" href="make-your-perfume.html" aria-label="Make Your Perfume">
+            <img src="assets/icons-png/make-your-perfume.png" alt="" />
+          </a>
+          <a class="mobile-marker mobile-marker-archive" href="#hall-archive" aria-label="Hall Archive">
+            <img src="assets/icons-png/hall-archive.png" alt="" />
+          </a>
+          <a class="mobile-marker mobile-marker-academy" href="#academy" aria-label="The Academy">
+            <img src="assets/icons-png/academy.png" alt="" />
+          </a>
+          <a class="mobile-marker mobile-marker-library" href="#library" aria-label="The Library">
+            <img src="assets/icons-png/library.png" alt="" />
+          </a>
+          <a class="mobile-marker mobile-marker-bespoke" href="#bespoke-atelier" aria-label="Bespoke Atelier">
+            <img src="assets/icons-png/bespoke-atelier.png" alt="" />
+          </a>
+          <a class="mobile-marker mobile-marker-register" href="#artisan-register" aria-label="Artisan Register">
+            <img src="assets/icons-png/artisan-register.png" alt="" />
+          </a>
+        </nav>
+
+        <p class="lobby-bottom-line">Every creation has a story. Every story deserves a place in The Hall Archive.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    function setMenu(open) {
+      mainNav.classList.toggle("open", open);
+      header.classList.toggle("menu-active", open);
+      document.body.classList.toggle("nav-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    }
+
+    function updateHeader() {
+      header.classList.toggle("scrolled", window.scrollY > 18);
+    }
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+
+    menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
+    mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mainNav.classList.contains("open")) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || link.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        document.body.classList.add("page-leaving");
+        window.setTimeout(() => {
+          window.location.href = link.href;
+        }, reduceMotion ? 0 : 260);
+      });
+    });
+  </script>
+</body>
+</html>

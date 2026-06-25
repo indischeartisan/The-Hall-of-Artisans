@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Your Perfume | The Hall of Artisans</title>
+  <meta name="description" content="Choose how to create your fragrance inside The Hall of Artisans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="Back to The Hall of Artisans entrance">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/images/hall-artisans-logo-gold.png" alt="" />
+      </span>
+      <span class="brand-copy">
+        <span class="brand-text">The Hall of Artisans</span>
+        <span class="brand-world">Indische World</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Make Your Perfume navigation">
+      <a href="#academy">The Academy</a>
+      <a href="#library">The Library</a>
+      <a href="#bespoke-atelier">Bespoke Atelier</a>
+      <a href="#hall-archive">Hall Archive</a>
+      <a href="#artisan-register">Artisan Register</a>
+      <a class="nav-cta" href="lobby.html">Back to Lobby</a>
+      <a class="signin-link" href="#signin" aria-label="Sign in">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"></path>
+          <path d="M4.8 20.2c.9-3.6 3.4-5.4 7.2-5.4s6.3 1.8 7.2 5.4"></path>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="perfume-page" aria-labelledby="perfumeTitle">
+      <img class="perfume-bg" src="assets/images/make-your-perfume-background.jpg" alt="A warm glass-roofed perfumery atelier with brass tools, flowers, books, bottles, and artisan perfumers." />
+      <div class="perfume-veil" aria-hidden="true"></div>
+
+      <div class="perfume-heading">
+        <p class="section-kicker">Creation Chamber</p>
+        <h1 id="perfumeTitle">Make Your Perfume</h1>
+        <p>Every fragrance begins differently. Choose how you would like to create yours.</p>
+      </div>
+
+      <div class="creation-grid" aria-label="Creation modes">
+        <article class="creation-card creation-card-primary" id="story-mode">
+          <span class="creation-number">01</span>
+          <h2>Story Mode</h2>
+          <p>Tell a memory, place, dream, or feeling. The Hall will translate it into a fragrance concept.</p>
+          <a class="creation-cta" href="#story-mode">Begin With A Story</a>
+        </article>
+
+        <article class="creation-card" id="guided-creation">
+          <span class="creation-number">02</span>
+          <h2>Guided Creation</h2>
+          <p>Choose moods, settings, and scent directions. The Hall will help shape your creation.</p>
+          <a class="creation-cta" href="#guided-creation">Start Guided Creation</a>
+        </article>
+
+        <article class="creation-card" id="expert-lab">
+          <span class="creation-number">03</span>
+          <h2>Expert Lab</h2>
+          <p>Build your fragrance with notes, materials, accords, and a more detailed structure.</p>
+          <a class="creation-cta" href="expert-lab.html">Enter Expert Lab</a>
+        </article>
+      </div>
+
+      <p class="access-note">You may explore these modes without registration. A Perfumer ID is only needed later to save, share, submit, or track a real creation.</p>
+    </section>
+  </main>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    function setMenu(open) {
+      mainNav.classList.toggle("open", open);
+      header.classList.toggle("menu-active", open);
+      document.body.classList.toggle("nav-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    }
+
+    function updateHeader() {
+      header.classList.toggle("scrolled", window.scrollY > 18);
+    }
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+
+    menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
+    mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mainNav.classList.contains("open")) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || link.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        document.body.classList.add("page-leaving");
+        window.setTimeout(() => {
+          window.location.href = link.href;
+        }, reduceMotion ? 0 : 260);
+      });
+    });
+  </script>
+</body>
+</html>
